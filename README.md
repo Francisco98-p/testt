@@ -129,6 +129,8 @@ Automated tests (`npm test`, 13 passing) cover the failure modes the brief cares
 
 I also ran one live poll against the real USGS URL while writing this (2026-08-13): `poll_ok upserted=5 skipped_features=0 of 5`. That checks the happy path only, not the failure modes — those are the unit tests.
 
+Live against the running process (not mocked fetch): USGS 404 logged `http_error status=404` and example.com logged `parse_error`; in both cases the process stayed up past 10s.
+
 | Failure mode | Test | What it asserts |
 |---|---|---|
 | Timeout / abort | `test/poller.test.js` — hanging fetch + 20ms timeout | `type=timeout`, `upsertMany` never called |
@@ -140,7 +142,7 @@ I also ran one live poll against the real USGS URL while writing this (2026-08-1
 | Mid-cycle crash | `test/db.test.js` | transaction rolls back |
 | HTTP endpoint | `test/server.test.js` | sorted JSON, 404 on unknown paths |
 
-Manual check if you want to see the logs without the test runner (optional; I ran the automated tests, not these curls against a live process):
+Those two live runs used:
 
 ```bash
 # 404
