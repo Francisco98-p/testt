@@ -1,0 +1,17 @@
+{
+  "name": "quake-poller",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Polls the USGS earthquake feed, upserts events into SQLite, and serves the largest recent quakes as JSON.",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1"
+  }
+}

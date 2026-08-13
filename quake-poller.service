@@ -1,0 +1,23 @@
+[Unit]
+Description=quake-poller USGS earthquake poller
+Documentation=https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=quake-poller
+Group=quake-poller
+WorkingDirectory=/opt/quake-poller
+ExecStart=/usr/bin/node /opt/quake-poller/src/index.js
+Restart=always
+RestartSec=5
+# Optional local overrides (PORT, POLL_INTERVAL_MS, POLL_URL, DB_PATH, …)
+EnvironmentFile=-/opt/quake-poller/.env
+Environment=NODE_ENV=production
+Environment=DB_PATH=/var/lib/quake-poller/quakes.db
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
